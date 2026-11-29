@@ -1111,6 +1111,31 @@ Reine Karka) :
   seconde : `refresh` ne sert qu'à mettre à jour les boss faits (l'API a
   elle-même quelques minutes de retard).
 
+### `gw2-forge`
+
+Forge mystique de Guild Wars 2 (appli gw2.home, dépôt `Heyfara/homelab-gw2`) :
+les promotions de mon stock qui rapportent le plus par rapport à tout vendre,
+meilleur gain médian d'abord. Chaque ligne : icône du matériau (et du produit
+en médaillon), nom, « Promouvoir en … » ou « Enchaîner jusqu'à … », quantité
+possédée et gain ; elle ouvre le détail du matériau dans gw2.home. Lit
+`GET /api/profiles/<profil>/top?limit=N`, sans clé : la clé GW2 reste dans
+gw2.home. Profil sans clé : la carte renvoie vers les Réglages de gw2.home ;
+rien de rentable : « Rien à promouvoir ».
+
+| Option | Défaut | Rôle |
+|---|---|---|
+| `service` | obligatoire | service du catalogue, avec une `url` (gw2.home) |
+| `profile` | `null` | profil de gw2.home ; par défaut, celui où la carte est placée (mêmes identifiants des deux côtés) |
+| `limit` | `3` | promotions affichées (1 à 10) |
+
+```yaml
+- { type: gw2-forge, service: gw2, span: 2, rows: 2, refresh: 3600 }
+```
+
+- Un appel peut durer quelques secondes quand gw2.home n'a pas relu le stock
+  depuis plus d'un jour (API GW2 lente) : délai de 20 s. Avec `refresh: 3600`,
+  la carte garde elle-même les données de gw2.home fraîches.
+
 ### `romm`
 
 Bibliothèque de jeux [RomM](https://romm.app) : derniers jeux ajoutés en slider

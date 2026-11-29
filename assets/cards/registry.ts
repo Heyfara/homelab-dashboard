@@ -21,6 +21,7 @@ import { QbittorrentCard } from './QbittorrentCard'
 import { CraftyCard } from './CraftyCard'
 import { Gw2Card } from './Gw2Card'
 import { Gw2BossesCard } from './Gw2BossesCard'
+import { Gw2ForgeCard } from './Gw2ForgeCard'
 import { JeluCard } from './JeluCard'
 import { MinecraftCard } from './MinecraftCard'
 import { MusicAssistantCard } from './MusicAssistantCard'
@@ -79,6 +80,7 @@ export const cardRegistry: Record<string, CardComponent> = {
   minecraft: MinecraftCard,
   gw2: Gw2Card,
   'gw2-bosses': Gw2BossesCard,
+  'gw2-forge': Gw2ForgeCard,
   romm: RommCard,
   network: NetworkCard,
 }
